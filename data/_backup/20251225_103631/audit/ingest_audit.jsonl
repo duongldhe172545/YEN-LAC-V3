@@ -1,0 +1,4 @@
+{"ingest_ts": "2025-12-25T08:51:45.431178+00:00", "source_batch_id": "DEMO_001", "accepted": 4, "duplicated": 1, "quarantined": 1}
+{"ingest_ts": "2025-12-25T10:02:27.736921+00:00", "source_batch_id": "DEMO_FINAL_001", "accepted": 0, "duplicated": 0, "quarantined": 6}
+{"ingest_ts": "2025-12-25T10:13:46.070580+00:00", "source_batch_id": "DEMO_FINAL_CHOT_001", "accepted": 0, "duplicated": 5, "quarantined": 1}
+{"ingest_ts": "2025-12-25T10:15:48.432864+00:00", "source_batch_id": "DEMO_FINAL_CHOT_002", "accepted": 0, "duplicated": 5, "quarantined": 1}

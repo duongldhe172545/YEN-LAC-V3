@@ -1,0 +1,45 @@
+# Field Aliases Registry
+# Version: 5.0.2
+# Purpose: Map old field names to canonical field names for backward compatibility
+
+aliases:
+  event_ts:
+    - timestamp
+    - occurred_at
+    - event_time
+    - created_at
+  
+  house_id:
+    - household_id
+    - houseid
+    - householdid
+    - customer_id
+    - customerid
+  
+  idempotency_key:
+    - idem_key
+    - dedup_key
+    - unique_key
+
+# PII field patterns
+pii_patterns:
+  - "^pii_.*"
+  - "phone$"
+  - "address$"
+  - "name$"
+  - "email$"
+  - "id_number$"
+
+# Mapping rules
+mapping_rules:
+  - if_missing: event_ts
+    try_aliases: [timestamp, occurred_at]
+    log_mapping: true
+  
+  - if_missing: house_id
+    try_aliases: [household_id, houseid]
+    log_mapping: true
+  
+  - if_missing: idempotency_key
+    try_aliases: [idem_key, dedup_key]
+    log_mapping: true

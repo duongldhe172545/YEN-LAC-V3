@@ -1,0 +1,172 @@
+# Event Schema Registry
+# Version: 5.0.2
+# Source: Event_Schema_v2
+
+events:
+  - event_code: EVT_DISC_DRONE_SCAN_CREATED
+    description_en: "Discovery drone scan created for household"
+    description_vi: "Tạo quét drone khám phá cho hộ"
+    required_keys:
+      - event_code
+      - event_ts
+      - house_id
+      - idempotency_key
+    optional_keys:
+      - job_id
+      - actor_id
+      - payload_json
+    idempotency_key_fields:
+      - event_code
+      - house_id
+      - event_ts
+    evidence_required: false
+    consent_required: false
+    pii_fields: []
+
+  - event_code: EVT_VER_HOUSE_QUALIFIED
+    description_en: "House verification qualified"
+    description_vi: "Xác minh nhà đạt chuẩn"
+    required_keys:
+      - event_code
+      - event_ts
+      - house_id
+      - idempotency_key
+    optional_keys:
+      - job_id
+      - actor_id
+      - payload_json
+    idempotency_key_fields:
+      - event_code
+      - house_id
+      - event_ts
+    evidence_required: false
+    consent_required: false
+    pii_fields: []
+
+  - event_code: EVT_VER_CONSENT_OTP_VERIFIED
+    description_en: "Consent OTP verification completed"
+    description_vi: "Xác minh OTP consent hoàn tất"
+    required_keys:
+      - event_code
+      - event_ts
+      - house_id
+      - idempotency_key
+    optional_keys:
+      - job_id
+      - actor_id
+      - payload_json
+    idempotency_key_fields:
+      - event_code
+      - house_id
+      - event_ts
+    evidence_required: false
+    consent_required: true
+    pii_fields:
+      - pii_consent_id
+
+  - event_code: EVT_LEAD_CREATED
+    description_en: "Lead created from household target"
+    description_vi: "Tạo lead từ hộ mục tiêu"
+    required_keys:
+      - event_code
+      - event_ts
+      - house_id
+      - idempotency_key
+    optional_keys:
+      - job_id
+      - actor_id
+      - payload_json
+    idempotency_key_fields:
+      - event_code
+      - house_id
+      - event_ts
+    evidence_required: false
+    consent_required: true
+    pii_fields:
+      - pii_phone
+      - pii_address
+
+  - event_code: EVT_CLAIM_SUBMITTED
+    description_en: "Customer submitted claim for service"
+    description_vi: "Khách hàng nộp CLAIM cho dịch vụ"
+    required_keys:
+      - event_code
+      - event_ts
+      - house_id
+      - idempotency_key
+    optional_keys:
+      - job_id
+      - actor_id
+      - payload_json
+    idempotency_key_fields:
+      - event_code
+      - house_id
+      - event_ts
+    evidence_required: false
+    consent_required: false
+    pii_fields: []
+
+  - event_code: EVT_FINANCIAL_CLOSE
+    description_en: "Financial transaction completed"
+    description_vi: "Giao dịch tài chính hoàn tất"
+    required_keys:
+      - event_code
+      - event_ts
+      - house_id
+      - idempotency_key
+    optional_keys:
+      - job_id
+      - actor_id
+      - payload_json
+    idempotency_key_fields:
+      - event_code
+      - house_id
+      - event_ts
+    evidence_required: true
+    consent_required: false
+    pii_fields: []
+
+  - event_code: EVT_CORRECTION_RECORDED
+    description_en: "Correction event for previous erroneous record"
+    description_vi: "Sự kiện sửa sai append-only, không sửa event cũ"
+    required_keys:
+      - event_code
+      - event_ts
+      - house_id
+      - idempotency_key
+      - original_event_id
+      - correction_payload_hash
+      - reason
+      - corrected_by
+    optional_keys:
+      - job_id
+      - actor_id
+      - payload_json
+      - notes
+      - review_status
+    idempotency_key_fields:
+      - event_code
+      - original_event_id
+      - event_ts
+    evidence_required: false
+    consent_required: false
+    pii_fields: []
+
+event_code_pattern: "^EVT_[A-Z0-9_]+$"
+idempotency_required: true
+append_only: true
+provider_neutral: true
+
+# Event lifecycle states
+house_id_states:
+  - SHADOW
+  - QUALIFIED
+  - CLAIMED
+  - FINANCIAL
+  - GOLDEN
+
+# Validation rules
+validation_rules:
+  phone_pattern: "^\\+?[0-9]{10,15}$"
+  timestamp_format: "ISO8601"
+  idempotency_format: "{event_code}|{entity_id}|{date}"
